@@ -47,15 +47,15 @@
     z-index: 1;
     max-width: 860px;
     margin: 0 auto;
-    padding: 56px 24px 72px;
+    padding: clamp(32px, 6vw, 64px) 24px 72px;
   }
 
   /* HERO */
   .hero { text-align: center; }
   .logo {
     display: block;
-    margin: 0 auto 44px;
-    width: min(640px, 100%);
+    margin: 0 auto clamp(6px, 1.6vw, 14px);
+    width: min(620px, 100%);
     height: auto;
     animation: enter .9s cubic-bezier(.2,.7,.2,1) both;
   }
@@ -166,7 +166,9 @@
     to   { opacity: 1; transform: none; }
   }
   @media (max-width: 520px) {
-    main { padding-top: 40px; }
+    main { padding-left: 20px; padding-right: 20px; }
+    .intro { font-size: 1.02rem; line-height: 1.65; }
+    .cta-text { margin-top: 32px; }
     .project { padding: 22px 8px; gap: 14px; }
     .project:hover { padding-left: 14px; }
     .go { width: 40px; height: 40px; }

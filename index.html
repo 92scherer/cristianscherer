@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristian Scherer | Desenvolvimento de sistemas e automação</title>
+<meta name="description" content="Cristian Scherer: softwares e aplicações sob medida para otimizar processos e rotinas de qualquer negócio.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #000000;
+    --muted: #5c5c5c;
+    --line: #e4e4e4;
+    --dot: #d9d9d9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* malha de pontos que some em direção ao centro-baixo */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 720px;
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+
+  /* HERO */
+  .hero { text-align: center; }
+  .logo {
+    display: block;
+    margin: 0 auto 40px;
+    width: min(360px, 78%);
+    height: auto;
+    animation: enter .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .intro {
+    max-width: 62ch;
+    margin: 0 auto;
+    font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+    line-height: 1.7;
+    animation: enter .9s .12s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .intro strong { font-weight: 700; }
+  .intro p + p { margin-top: 1em; color: var(--muted); font-size: .95em; }
+
+  /* CONTATOS */
+  .cta-text {
+    margin-top: 40px;
+    font-weight: 500;
+    font-size: 1.05rem;
+    animation: enter .9s .24s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .contacts {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 16px;
+    animation: enter .9s .3s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .btn {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--bg);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+  }
+  .btn svg { width: 30px; height: 30px; fill: currentColor; }
+  .btn.solid { background: var(--ink); color: var(--bg); box-shadow: 4px 4px 0 #bdbdbd; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn.solid:hover { box-shadow: 2px 2px 0 #bdbdbd; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+  /* PROJETOS */
+  .projects { margin-top: 96px; }
+  .projects h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 8px;
+  }
+  .projects > p { color: var(--muted); margin-bottom: 28px; }
+  .list { list-style: none; border-top: 1.5px solid var(--ink); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 18px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background .22s, color .22s, padding .22s;
+  }
+  .project h3 {
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.25;
+  }
+  .project p {
+    margin-top: 6px;
+    font-size: .98rem;
+    color: var(--muted);
+    max-width: 58ch;
+    transition: color .22s;
+  }
+  .go {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s; }
+  .project:hover, .project:focus-visible { background: var(--ink); color: var(--bg); padding-left: 28px; }
+  .project:hover p, .project:focus-visible p { color: #cfcfcf; }
+  .project:hover .go svg, .project:focus-visible .go svg { transform: translate(3px, -3px); }
+
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .project:focus-visible { outline-offset: -3px; outline-color: var(--bg); }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: .9rem;
+    color: var(--muted);
+  }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (max-width: 520px) {
+    main { padding-top: 40px; }
+    .project { padding: 22px 8px; gap: 14px; }
+    .project:hover { padding-left: 14px; }
+    .go { width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .logo, .intro, .cta-text, .contacts { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="Logo Cristian Scherer">
+
+    <div class="intro">
+      <p>Sou <strong>Cristian Scherer</strong>, especialista em otimizar processos e rotinas com a ajuda da tecnologia. Desenvolvo softwares e aplicações para qualquer segmento de mercado, atendendo exatamente a demanda que o cliente precisa.</p>
+      <p>Acredito que a tecnologia e o desenvolvimento de sistemas devem estar ao alcance do pequeno até o grande negócio. E isso me move: tornar processos repetitivos em lucro.</p>
+    </div>
+
+    <p class="cta-text">Vamos conversar?</p>
+    <nav class="contacts" aria-label="Contatos">
+      <a class="btn solid" href="https://wa.me/5551992743197" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+      </a>
+      <a class="btn" href="https://instagram.com/ocristianscherer" target="_blank" rel="noopener noreferrer" aria-label="Ver Instagram @ocristianscherer" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <section class="projects" aria-labelledby="projetos">
+    <h2 id="projetos">Projetos</h2>
+    <p>Clique em um projeto para visitá-lo online.</p>
+
+    <ul class="list" id="lista"></ul>
+  </section>
+
+  <footer>
+    &copy; <span id="ano"></span> Cristian Scherer. Todos os direitos reservados.
+  </footer>
+</main>
+
+<script>
+  const projetos = [
+    {
+      nome: "Roteirizador Automático",
+      desc: "Roteiriza entregas automaticamente com base no tipo de veículo.",
+      url: "https://rodalogrotas.vercel.app/"
+    },
+    {
+      nome: "ResenhaBet",
+      desc: "Site de apostas com dinheiro virtual.",
+      url: "https://resenhabet-nu.vercel.app/"
+    },
+    {
+      nome: "QRLog",
+      desc: "Sistema completo para estoque e expedição, incluindo leitor de QR Code pelo celular.",
+      url: "https://sistemaqrlog.vercel.app/"
+    },
+    {
+      nome: "PayFrete",
+      desc: "Aplicativo de controle financeiro para motoristas freteiros.",
+      url: "https://payfrete.vercel.app/"
+    },
+    {
+      nome: "Delivery",
+      desc: "Modelo de sistema completo para delivery de restaurantes.",
+      url: "https://modelodelivery.vercel.app/"
+    },
+    {
+      nome: "Sistema de Agenda Profissional",
+      desc: "Agendamento e controle financeiro para profissionais da área da beleza.",
+      url: "https://nailsesalaoteste.vercel.app/"
+    }
+  ];
+
+  const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const lista = document.getElementById("lista");
+
+  projetos.forEach(p => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "project";
+    a.href = p.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", p.nome + ": abrir projeto online");
+
+    const texto = document.createElement("div");
+    const h3 = document.createElement("h3");
+    h3.textContent = p.nome;
+    const d = document.createElement("p");
+    d.textContent = p.desc;
+    texto.append(h3, d);
+
+    const go = document.createElement("span");
+    go.className = "go";
+    go.innerHTML = seta;
+
+    a.append(texto, go);
+    li.appendChild(a);
+    lista.appendChild(li);
+  });
+
+  document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
